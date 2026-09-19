@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaTelegram, FaInstagram } from "react-icons/fa";
 import { HiMail, HiOutlineExternalLink } from "react-icons/hi";
@@ -31,7 +32,6 @@ const skills = [
   { name: "Livewire", image: "/images/skills/livewire.png" },
   { name: "MySQL", image: "/images/skills/mysql.png" },
   { name: "Next", image: "/images/skills/Next.js.png" },
-
 ];
 
 const projects = [
@@ -77,14 +77,14 @@ const projects = [
     image: "/images/projects/javidmal.png",
     link: "https://javidmal.com/",
   },
-   {
+  {
     id: 7,
     title: "ملکینو",
     description: "وب سایت املاکی ثبت و معامله ملک",
     image: "/images/projects/melkinoo.jpg",
     link: "https://melkinoo.ir/",
   },
-   {
+  {
     id: 8,
     title: "زر روز",
     description: "وب سایت خرید/فروش طلا و نقره انلاین",
@@ -95,7 +95,7 @@ const projects = [
 
 const socialLinks = [
   { icon: FaGithub, text: "گیتهاب", link: "https://github.com/amir13861010", brand: "github" },
-  { icon: FaLinkedin, text: "لینکدین", link: "www.linkedin.com/in/amir-rezazadeh-934660241", brand: "linkedin" },
+  { icon: FaLinkedin, text: "لینکدین", link: "https://www.linkedin.com/in/amir-rezazadeh-934660241", brand: "linkedin" },
   { icon: HiMail, text: "ایمیل", link: "mailto:4amir.amro@gmail.com", brand: "email" },
   { icon: FaTelegram, text: "تلگرام", link: "https://t.me/am101012", brand: "telegram" },
   { icon: FaInstagram, text: "اینستاگرام", link: "https://instagram.com/amir_.webdev", brand: "instagram" },
@@ -123,8 +123,14 @@ export default function ResumePage() {
       <div className="orb orb-2 w-[400px] h-[400px] bottom-0 -left-24" aria-hidden="true" />
       <div className="orb orb-3 w-[350px] h-[350px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
 
-      <div
-        className="absolute inset-0 bg-[url('/images/stars.png')] bg-cover stars-overlay pointer-events-none"
+      {/* پس‌زمینه ستاره‌ها — با Image بهینه شد */}
+      <Image
+        src="/images/stars.png"
+        alt=""
+        fill
+        sizes="100vw"
+        priority={false}
+        className="object-cover stars-overlay pointer-events-none"
         aria-hidden="true"
       />
 
@@ -151,14 +157,14 @@ export default function ResumePage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <img
+            <Image
               src="/images/84017.jpg"
               alt="امیر محمد رضازاده — توسعه‌دهنده فول‌استک"
               width={144}
               height={144}
+              priority
+              sizes="(max-width: 640px) 112px, (max-width: 768px) 128px, 144px"
               className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full object-cover border-2 border-white/20 shadow-2xl relative z-10"
-              fetchPriority="high"
-              decoding="async"
             />
           </motion.div>
 
@@ -258,14 +264,13 @@ export default function ResumePage() {
                       className="absolute inset-0 rounded-xl skill-glow blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                       aria-hidden="true"
                     />
-                    <img
+                    <Image
                       src={skill.image}
-                      alt=""
+                      alt={skill.name}
                       width={64}
                       height={64}
+                      sizes="(max-width: 640px) 56px, 64px"
                       className="w-full h-full object-contain relative z-10 drop-shadow-lg"
-                      loading="lazy"
-                      decoding="async"
                     />
                   </div>
                   <h3 className="text-base sm:text-lg font-semibold theme-text-muted group-hover:text-[color:var(--foreground)] transition-colors">
@@ -302,14 +307,12 @@ export default function ResumePage() {
                   whileHover={{ scale: 1.02, y: -4 }}
                 >
                   <div className="relative h-44 sm:h-48 overflow-hidden">
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      width={400}
-                      height={192}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      loading="lazy"
-                      decoding="async"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 project-image-overlay" aria-hidden="true" />
                     <div className="absolute bottom-3 right-4 left-4">
