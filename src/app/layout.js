@@ -11,6 +11,13 @@ const vazirmatn = Vazirmatn({
   adjustFontFallback: true,
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#030014",
+};
+
 export const metadata = {
   title: "رزومه امیر محمد رضازاده | توسعه‌دهنده فول‌استک",
   description:
@@ -52,6 +59,9 @@ export default function RootLayout({ children }) {
         <meta name="google-site-verification" content="gASVaL159HlTg6frVQwcQ3u4Xsnh8g_sLBTtKMCr6Fc" />
       </head>
       <body className={`${vazirmatn.variable} antialiased`}>
+        <a href="#main-content" className="skip-link">
+          رفتن به محتوای اصلی
+        </a>
         <JsonLd />
         {children}
       </body>

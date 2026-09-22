@@ -83,27 +83,30 @@ const socialLinks = [
 
 export default function ResumePage() {
   return (
-    <main className="min-h-[100dvh] page-bg flex flex-col items-center p-4 sm:p-6 md:p-10 relative overflow-x-clip">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-[100dvh] page-bg flex flex-col items-center px-3 py-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6 md:p-10 relative overflow-x-clip"
+    >
       <ThemeSwitcher />
 
-      <div className="orb orb-1 w-[500px] h-[500px] -top-32 -right-32" aria-hidden="true" />
-      <div className="orb orb-2 w-[400px] h-[400px] bottom-0 -left-24" aria-hidden="true" />
-      <div className="orb orb-3 w-[350px] h-[350px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />
+      <div className="page-decor" aria-hidden="true">
+        <div className="orb orb-1 orb-mobile" />
+        <div className="orb orb-2 orb-mobile" />
+        <div className="orb orb-3 orb-mobile orb-mobile-center" />
+        <div className="stars-bg absolute inset-0" />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+      </div>
 
-      <div className="stars-bg absolute inset-0 pointer-events-none" aria-hidden="true" />
-
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
-
-      <div className="w-full max-w-6xl liquid-glass-strong rounded-[2rem] p-6 sm:p-8 md:p-10 relative z-10 page-enter">
-        <header className="flex flex-col sm:flex-row items-center gap-8">
+      <div className="w-full max-w-6xl liquid-glass-strong rounded-2xl sm:rounded-3xl md:rounded-[2rem] p-4 sm:p-8 md:p-10 mt-12 sm:mt-0 relative z-10 page-enter">
+        <header className="flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
           <div className="avatar-ring shrink-0 reveal-scale">
             <Image
               src="/images/84017.webp"
@@ -117,24 +120,24 @@ export default function ResumePage() {
           </div>
 
           <div className="text-center sm:text-right w-full">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold gradient-text reveal-up">
+            <h1 className="text-[1.65rem] leading-tight xs:text-3xl sm:text-4xl md:text-5xl font-extrabold gradient-text text-balance reveal-up px-1 sm:px-0">
               امیر محمد رضازاده
             </h1>
 
             <span
-              className="role-rotate theme-text-muted text-lg sm:text-xl md:text-2xl mt-3 block font-light tracking-wide"
+              className="role-rotate theme-text-muted text-base sm:text-xl md:text-2xl mt-3 block font-light tracking-wide leading-relaxed"
               aria-live="polite"
             >
               <span>توسعه‌دهنده فول‌استک</span>
               <span>متخصص React و Laravel</span>
             </span>
 
-            <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 theme-text-subtle text-sm sm:text-base mt-3 reveal-up reveal-delay-2">
+            <div className="flex flex-col xs:flex-row flex-wrap justify-center sm:justify-start items-center xs:items-start gap-2 xs:gap-x-4 theme-text-subtle text-sm sm:text-base mt-3 reveal-up reveal-delay-2">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full status-dot animate-pulse" aria-hidden="true" />
                 ارومیه، ایران
               </span>
-              <span className="hidden sm:inline theme-text-faint" aria-hidden="true">
+              <span className="hidden xs:inline theme-text-faint" aria-hidden="true">
                 |
               </span>
               <span>متولد: ۱۳۸۶/۰۸/۰۹</span>
@@ -143,10 +146,10 @@ export default function ResumePage() {
         </header>
 
         <nav
-          className="mt-8 flex flex-wrap justify-center sm:justify-end gap-3"
+          className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-end gap-2.5 sm:gap-3"
           aria-label="شبکه‌های اجتماعی"
         >
-          {socialLinks.map((link) => {
+          {socialLinks.map((link, index) => {
             const Icon = link.icon;
             return (
               <a
@@ -154,11 +157,12 @@ export default function ResumePage() {
                 href={link.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={link.text}
-                className={`social-glass social-${link.brand} active:scale-[0.98]`}
+                className={`social-glass social-${link.brand} active:scale-[0.98] justify-center sm:justify-start ${
+                  index === socialLinks.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                }`}
               >
-                <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
-                {link.text}
+                <Icon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+                <span>{link.text}</span>
               </a>
             );
           })}
@@ -168,9 +172,9 @@ export default function ResumePage() {
           <h2 id="skills-heading" className="section-title mt-12">
             مهارت‌ها
           </h2>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-8 list-none p-0 m-0">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 mt-6 sm:mt-8 list-none p-0 m-0">
             {skills.map((skill) => (
-              <li key={skill.name} className="liquid-glass-card text-center p-5 group">
+              <li key={skill.name} className="liquid-glass-card text-center p-3.5 sm:p-5 group">
                 <div className="relative w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3">
                   <div
                     className="absolute inset-0 rounded-xl skill-glow blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
@@ -186,7 +190,7 @@ export default function ResumePage() {
                     className="w-full h-full object-contain relative z-10 drop-shadow-lg"
                   />
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold theme-text-muted group-hover:text-[color:var(--foreground)] transition-colors">
+                <h3 className="text-sm sm:text-lg font-semibold theme-text-muted group-hover:text-[color:var(--foreground)] transition-colors">
                   {skill.name}
                 </h3>
               </li>
@@ -198,27 +202,28 @@ export default function ResumePage() {
           <h2 id="projects-heading" className="section-title mt-12">
             نمونه کارها
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8">
             {projects.map((project) => (
               <article key={project.id} className="liquid-glass-card overflow-hidden group">
-                <div className="relative h-44 sm:h-48 overflow-hidden">
+                <div className="relative aspect-[2/1] w-full overflow-hidden bg-black/20">
                   <Image
                     src={project.image}
                     alt={project.title}
-                    fill
+                    width={800}
+                    height={400}
                     loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 project-image-overlay" aria-hidden="true" />
                   <div className="absolute bottom-3 right-4 left-4">
-                    <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow-lg">
+                    <h3 className="text-base sm:text-xl font-bold text-white drop-shadow-lg leading-snug line-clamp-2">
                       {project.title}
                     </h3>
                   </div>
                 </div>
 
-                <div className="p-5">
+                <div className="p-4 sm:p-5">
                   <p className="theme-text-muted text-sm sm:text-base text-right leading-relaxed">
                     {project.description}
                   </p>
@@ -226,10 +231,10 @@ export default function ResumePage() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-btn flex items-center justify-center gap-2"
+                    className="glass-btn flex items-center justify-center gap-2 min-h-[44px]"
                   >
-                    مشاهده پروژه
-                    <HiOutlineExternalLink className="w-4 h-4" aria-hidden="true" />
+                    <span>مشاهده پروژه</span>
+                    <HiOutlineExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </article>
