@@ -5,9 +5,10 @@ import { JsonLd } from "./JsonLd";
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
   subsets: ["arabic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "700"],
   display: "swap",
   preload: true,
+  adjustFontFallback: true,
 });
 
 export const metadata = {
