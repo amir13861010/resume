@@ -105,7 +105,7 @@ export default function ResumePage() {
             <a className="folio-cta" href="#projects">پروژه‌های منتخب <span aria-hidden="true">↙</span></a>
           </div>
           <div className="folio-portrait">
-            <div className="folio-portrait-frame"><Image src="/images/84017.webp" alt="امیر محمد رضازاده" width={440} height={520} priority sizes="(max-width: 700px) 76vw, 34vw" /></div>
+            <div className="folio-portrait-frame"><Image src="/images/84017.png" alt="امیر محمد رضازاده" width={440} height={520} priority sizes="(max-width: 700px) 76vw, 34vw" /></div>
             <span className="folio-portrait-note">URMIA<br />37° 33′ N</span>
             <span className="folio-portrait-index" aria-hidden="true">01</span>
           </div>
