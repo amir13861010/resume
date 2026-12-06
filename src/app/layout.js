@@ -15,13 +15,13 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#030014",
+  themeColor: "#090a10",
 };
 
 export const metadata = {
-  title: "رزومه امیر محمد رضازاده | توسعه‌دهنده فول‌استک",
+  title: "امیر محمد رضازاده | توسعه‌دهنده فول‌استک",
   description:
-    "رزومه حرفه‌ای امیر محمد رضازاده، توسعه‌دهنده فول‌استک با تخصص در React، Vue و Laravel.",
+    "پورتفولیوی امیر محمد رضازاده، توسعه‌دهنده فول‌استک؛ نمونه‌کارهای طراحی و توسعه وب با React، Vue و Laravel برای کسب‌وکارها و رویدادها.",
   keywords: [
     "رزومه",
     "توسعه‌دهنده فول‌استک",
@@ -36,26 +36,23 @@ export const metadata = {
   creator: "امیر محمد رضازاده",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "رزومه امیر محمد رضازاده | توسعه‌دهنده فول‌استک",
+    title: "امیر محمد رضازاده | توسعه‌دهنده فول‌استک",
     description:
-      "رزومه حرفه‌ای امیر محمد رضازاده، توسعه‌دهنده فول‌استک با تخصص در React و Laravel.",
+      "نمونه‌کارهای طراحی و توسعه وب امیر محمد رضازاده با React، Vue و Laravel.",
     locale: "fa_IR",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "رزومه امیر محمد رضازاده",
+    title: "امیر محمد رضازاده",
     description: "توسعه‌دهنده فول‌استک — React، Vue، Laravel",
   },
 };
-
-const themeScript = `(function(){try{var t=localStorage.getItem('resume-theme')||'purple';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','purple')}})()`;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl" data-theme="purple" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="google-site-verification" content="gASVaL159HlTg6frVQwcQ3u4Xsnh8g_sLBTtKMCr6Fc" />
       </head>
       <body className={`${vazirmatn.variable} antialiased`}>

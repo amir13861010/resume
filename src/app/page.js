@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { FaGithub, FaLinkedin, FaTelegram, FaInstagram } from "react-icons/fa";
 import { HiMail, HiOutlineExternalLink } from "react-icons/hi";
-import { ThemeSwitcher } from "./ThemeSwitcher";
 
 const skills = [
   { name: "React", image: "/images/skills/react.webp" },
@@ -15,6 +14,13 @@ const skills = [
 ];
 
 const projects = [
+  {
+    id: 9,
+    title: "پروژه پازل",
+    description: "وب‌سایت کسب‌وکار و رویدادها؛ معرفی خدمات، برنامه‌ها و تجربه‌های ویژه.",
+    image: null,
+    link: null,
+  },
   {
     id: 1,
     title: "وب سایت سفارش پکیج ژنتیکی",
@@ -83,170 +89,54 @@ const socialLinks = [
 
 export default function ResumePage() {
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="min-h-[100dvh] page-bg flex flex-col items-center px-3 py-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-6 md:p-10 relative overflow-x-clip"
-    >
-      <ThemeSwitcher />
-
-      <div className="page-decor" aria-hidden="true">
-        <div className="orb orb-1 orb-mobile" />
-        <div className="orb orb-2 orb-mobile" />
-        <div className="orb orb-3 orb-mobile orb-mobile-center" />
-        <div className="stars-bg absolute inset-0" />
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
-      </div>
-
-      <div className="w-full max-w-6xl liquid-glass-strong rounded-2xl sm:rounded-3xl md:rounded-[2rem] p-4 sm:p-8 md:p-10 mt-12 sm:mt-0 relative z-10 page-enter">
-        <header className="flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
-          <div className="avatar-ring shrink-0 reveal-scale">
-            <Image
-              src="/images/84017.webp"
-              alt="امیر محمد رضازاده — توسعه‌دهنده فول‌استک"
-              width={144}
-              height={144}
-              priority
-              sizes="(max-width: 640px) 112px, (max-width: 768px) 128px, 144px"
-              className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full object-cover border-2 border-white/20 shadow-2xl relative z-10"
-            />
-          </div>
-
-          <div className="text-center sm:text-right w-full">
-            <h1 className="text-[1.65rem] leading-tight xs:text-3xl sm:text-4xl md:text-5xl font-extrabold gradient-text text-balance reveal-up px-1 sm:px-0">
-              امیر محمد رضازاده
-            </h1>
-
-            <span
-              className="role-rotate theme-text-muted text-base sm:text-xl md:text-2xl mt-3 block font-light tracking-wide leading-relaxed"
-              aria-live="polite"
-            >
-              <span>توسعه‌دهنده فول‌استک</span>
-              <span>متخصص React و Laravel</span>
-            </span>
-
-            <div className="flex flex-col xs:flex-row flex-wrap justify-center sm:justify-start items-center xs:items-start gap-2 xs:gap-x-4 theme-text-subtle text-sm sm:text-base mt-3 reveal-up reveal-delay-2">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full status-dot animate-pulse" aria-hidden="true" />
-                ارومیه، ایران
-              </span>
-              <span className="hidden xs:inline theme-text-faint" aria-hidden="true">
-                |
-              </span>
-              <span>متولد: ۱۳۸۶/۰۸/۰۹</span>
-            </div>
-          </div>
+    <main id="main-content" className="folio-page" tabIndex={-1}>
+      <div className="folio-wrap">
+        <header className="folio-nav">
+          <a className="folio-mark" href="#main-content" aria-label="ابتدای صفحه">AM<span>.</span></a>
+          <nav aria-label="ناوبری اصلی"><a href="#projects">پروژه‌ها</a><a href="#skills">مهارت‌ها</a><a href="#contact">ارتباط</a></nav>
+          <span className="folio-location"><i aria-hidden="true" /> ارومیه، ایران</span>
         </header>
 
-        <nav
-          className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-end gap-2.5 sm:gap-3"
-          aria-label="شبکه‌های اجتماعی"
-        >
-          {socialLinks.map((link, index) => {
-            const Icon = link.icon;
-            return (
-              <a
-                key={link.brand}
-                href={link.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`social-glass social-${link.brand} active:scale-[0.98] justify-center sm:justify-start ${
-                  index === socialLinks.length - 1 ? "col-span-2 sm:col-span-1" : ""
-                }`}
-              >
-                <Icon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
-                <span>{link.text}</span>
-              </a>
-            );
-          })}
-        </nav>
-
-        <section aria-labelledby="skills-heading">
-          <h2 id="skills-heading" className="section-title mt-12">
-            مهارت‌ها
-          </h2>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 mt-6 sm:mt-8 list-none p-0 m-0">
-            {skills.map((skill) => (
-              <li key={skill.name} className="liquid-glass-card text-center p-3.5 sm:p-5 group">
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3">
-                  <div
-                    className="absolute inset-0 rounded-xl skill-glow blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    aria-hidden="true"
-                  />
-                  <Image
-                    src={skill.image}
-                    alt={skill.name}
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    sizes="(max-width: 640px) 56px, 64px"
-                    className="w-full h-full object-contain relative z-10 drop-shadow-lg"
-                  />
-                </div>
-                <h3 className="text-sm sm:text-lg font-semibold theme-text-muted group-hover:text-[color:var(--foreground)] transition-colors">
-                  {skill.name}
-                </h3>
-              </li>
-            ))}
-          </ul>
+        <section className="folio-hero" aria-labelledby="intro-title">
+          <div className="folio-intro">
+            <p className="folio-overline"><span>توسعه‌دهندهٔ فول‌استک</span><span>پورتفولیو / ۱۴۰۵</span></p>
+            <h1 id="intro-title"><span className="folio-name-first">امیر محمد</span><span className="folio-name-last">رضازاده</span></h1>
+            <p className="folio-lead">وب‌سایت‌هایی می‌سازم که کارشان را خوب انجام می‌دهند؛ سریع، سنجیده و با توجه به جزئیات.</p>
+            <a className="folio-cta" href="#projects">پروژه‌های منتخب <span aria-hidden="true">↙</span></a>
+          </div>
+          <div className="folio-portrait">
+            <div className="folio-portrait-frame"><Image src="/images/84017.webp" alt="امیر محمد رضازاده" width={440} height={520} priority sizes="(max-width: 700px) 76vw, 34vw" /></div>
+            <span className="folio-portrait-note">URMIA<br />37° 33′ N</span>
+            <span className="folio-portrait-index" aria-hidden="true">01</span>
+          </div>
+          <p className="folio-side-note">طراحی <span>·</span> توسعه <span>·</span> تجربهٔ کاربری</p>
         </section>
 
-        <section aria-labelledby="projects-heading">
-          <h2 id="projects-heading" className="section-title mt-12">
-            نمونه کارها
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-6 sm:mt-8">
-            {projects.map((project) => (
-              <article key={project.id} className="liquid-glass-card overflow-hidden group">
-                <div className="relative aspect-[2/1] w-full overflow-hidden bg-black/20">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    width={800}
-                    height={400}
-                    loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 project-image-overlay" aria-hidden="true" />
-                  <div className="absolute bottom-3 right-4 left-4">
-                    <h3 className="text-base sm:text-xl font-bold text-white drop-shadow-lg leading-snug line-clamp-2">
-                      {project.title}
-                    </h3>
-                  </div>
+        <section className="folio-projects" id="projects" aria-labelledby="projects-title">
+          <div className="folio-section-head"><div><p className="folio-overline">کارهای برگزیده <span>SELECTED WORK</span></p><h2 id="projects-title">پروژه‌ها<span> ({String(projects.length).padStart(2, "0")})</span></h2></div><p>از فروشگاه تا رویداد؛<br />هر پروژه برای یک نیاز واقعی.</p></div>
+          <div className="folio-project-list">
+            {projects.map((project, index) => (
+              <article className={project.image ? "folio-project" : "folio-project folio-project-puzzle"} key={project.id}>
+                <span className="folio-project-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="folio-project-thumb">
+                  {project.image ? <Image src={project.image} alt={project.title} width={520} height={280} loading="lazy" sizes="(max-width: 700px) 38vw, 230px" /> : <div className="folio-puzzle-art" aria-hidden="true"><span>پازل</span><small>BUSINESS&nbsp; / &nbsp;EVENTS</small><i>✳</i></div>}
                 </div>
-
-                <div className="p-4 sm:p-5">
-                  <p className="theme-text-muted text-sm sm:text-base text-right leading-relaxed">
-                    {project.description}
-                  </p>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-btn flex items-center justify-center gap-2 min-h-[44px]"
-                  >
-                    <span>مشاهده پروژه</span>
-                    <HiOutlineExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </div>
+                <div className="folio-project-copy"><h3>{project.title}</h3><p>{project.description}</p></div>
+                {project.link ? <a className="folio-project-link" href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده ${project.title}`}><HiOutlineExternalLink aria-hidden="true" /></a> : <span className="folio-soon">به‌زودی</span>}
               </article>
             ))}
           </div>
         </section>
 
-        <footer
-          className="mt-12 pt-6 border-t theme-text-faint text-center text-sm"
-          style={{ borderColor: "var(--border-subtle)" }}
-        >
-          ساخته شده با ❤️ توسط امیر محمد رضازاده
+        <section className="folio-skills" id="skills" aria-labelledby="skills-title">
+          <div className="folio-section-head"><div><p className="folio-overline">ابزارهایی که با آن‌ها می‌سازم</p><h2 id="skills-title">جعبه‌ابزار</h2></div><p>ترکیب ابزارها را<br />با مسئله انتخاب می‌کنم.</p></div>
+          <ul>{skills.map((skill) => <li key={skill.name}><Image src={skill.image} alt="" width={28} height={28} loading="lazy" sizes="28px" /><span>{skill.name}</span></li>)}</ul>
+        </section>
+
+        <footer className="folio-footer" id="contact">
+          <div><p className="folio-overline">پروژه‌ای در ذهن داری؟</p><h2>بیایید بسازیمش.</h2><a className="folio-email" href="mailto:4amir.amro@gmail.com">4amir.amro@gmail.com <span aria-hidden="true">↗</span></a></div>
+          <div className="folio-socials" aria-label="شبکه‌های اجتماعی">{socialLinks.filter((link) => link.brand !== "email").map((link) => { const Icon = link.icon; return <a key={link.brand} href={link.link} target="_blank" rel="noopener noreferrer" aria-label={link.text}><Icon aria-hidden="true" /></a>; })}</div>
+          <small>© ۱۴۰۵ · امیر محمد رضازاده</small>
         </footer>
       </div>
     </main>
